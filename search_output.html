@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#0B0F0E" />
+  <title>Search businesses</title>
+  <link rel="stylesheet" href="/static/styles.css?v=17" />
+  
+    <meta name="description" content="Search businesses across India by city, category, and keywords." />
+    <meta name="robots" content="index,follow" />
+    <link rel="canonical" href="http://127.0.0.1:8000/search" />
+    <meta property="og:title" content="Search businesses — Solopages" />
+    <meta property="og:description" content="Search businesses across India by city, category, and keywords." />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="http://127.0.0.1:8000/search" />
+    
+    <meta name="twitter:card" content="summary_large_image" />
+    
+    
+</head>
+
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a class="brand" href="/">Solo<span class="brand-accent">Pages</span></a>
+      <nav class="nav">
+        <a href="/search">Explore</a>
+        <a href="/dashboard">Business</a>
+        <a href="/login" class="btn ghost">Login</a>
+      </nav>
+    </div>
+  </header>
+  <main class="container page">
+    
+        <section class="card padded">
+          <form method="get" action="/search">
+            <div class="form-row">
+              <div>
+                <label>Search keyword
+                  <input name="q" value="test" placeholder="Search businesses or services" />
+                </label>
+              </div>
+              <div>
+                <label>City
+                  <input name="city" value="" placeholder="e.g. Pune, Delhi" />
+                </label>
+              </div>
+            </div>
+            <div class="form-row">
+              <div>
+                <label>Locality
+                  <input name="locality" value="" placeholder="e.g. Andheri, Indiranagar" />
+                </label>
+              </div>
+              <div>
+                <label>Pincode
+                  <input name="pincode" value="" placeholder="e.g. 560038" />
+                </label>
+              </div>
+            </div>
+            <label>Category
+              <select name="category"><option value="">All categories</option><option value="automobile" >Automobile</option><option value="beauty-wellness" >Beauty &amp; Wellness</option><option value="education" >Education</option><option value="electronics" >Electronics</option><option value="events-wedding" >Events &amp; Wedding</option><option value="financial-services" >Financial Services</option><option value="fitness" >Fitness</option><option value="healthcare" >Healthcare</option><option value="home-services" >Home Services</option><option value="logistics-courier" >Logistics &amp; Courier</option><option value="professional-services" >Professional Services</option><option value="real-estate" >Real Estate</option><option value="restaurants-cafes" >Restaurants &amp; Cafes</option><option value="retail" >Retail</option><option value="travel-hospitality" >Travel &amp; Hospitality</option></select>
+            </label>
+            <div class="row">
+              <button class="btn primary" type="submit">Search</button>
+              <a class="btn ghost" href="/search">Reset</a>
+            </div>
+          </form>
+        </section>
+        <section class="section grid cols-2">
+          
+    <div class="bento-card listing-card" onclick="window.location.href='/business/test-cafe'" style="cursor:pointer; padding:0; gap:0">
+      <img src='/static/mini_site_food_1770198480010.png' alt='Test Cafe' loading='lazy' decoding='async' class='listing-card-img' />
+      <div style="padding:20px; display:flex; flex-direction:column; gap:8px; flex:1">
+          <div class="split" style="align-items:start; margin-bottom:4px">
+            <div>
+                <div class="kicker-green" style="font-size:11px; margin-bottom:4px">Restaurants &amp; Cafes</div>
+                <div class="h3" style="margin:0; font-size:18px"><a href="/business/test-cafe" style="text-decoration:none">Test Cafe</a></div>
+            </div>
+            <span class='badge gray'>New</span>
+          </div>
+          <div class="muted small line-clamp-2">Experience the finest artisanal coffee and freshly baked pastries in the heart of Mumbai. A perfect spot for working, meeting friends, or just enjoying a quiet moment. We source our beans directly from Chikmagalur estates.</div>
+          <div class="spacer" style="height:auto; flex:1"></div>
+          <div class="split" style="align-items:center; border-top:1px solid var(--border); padding-top:12px; margin-top:8px">
+            <div class="muted small">Mumbai</div>
+            <div style="font-size:12px; font-weight:600; color:var(--accent)">
+                Bookings Open
+            </div>
+          </div>
+      </div>
+    </div>
+    
+        </section>
+        
+  </main>
+  <script src="/static/app.js"></script>
+</body>
+
+</html>
