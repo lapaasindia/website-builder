@@ -198,6 +198,14 @@ def migrate(conn: sqlite3.Connection) -> None:
           created_at TEXT NOT NULL DEFAULT (datetime('now'))
         );
 
+        CREATE TABLE IF NOT EXISTS lead_notes (
+          id INTEGER PRIMARY KEY AUTOINCREMENT,
+          lead_id INTEGER NOT NULL REFERENCES leads(id) ON DELETE CASCADE,
+          content TEXT NOT NULL,
+          created_by INTEGER REFERENCES users(id) ON DELETE SET NULL,
+          created_at TEXT NOT NULL DEFAULT (datetime('now'))
+        );
+
         CREATE TABLE IF NOT EXISTS reviews (
           id INTEGER PRIMARY KEY AUTOINCREMENT,
           business_id INTEGER NOT NULL REFERENCES businesses(id) ON DELETE CASCADE,
@@ -255,6 +263,26 @@ def migrate(conn: sqlite3.Connection) -> None:
           count INTEGER NOT NULL DEFAULT 0,
           reset_at INTEGER NOT NULL
         );
+
+        CREATE TABLE IF NOT EXISTS business_faqs (
+          id INTEGER PRIMARY KEY AUTOINCREMENT,
+          business_id INTEGER NOT NULL REFERENCES businesses(id) ON DELETE CASCADE,
+          question TEXT NOT NULL,
+          answer TEXT NOT NULL,
+          sort_order INTEGER NOT NULL DEFAULT 0,
+          created_at TEXT NOT NULL DEFAULT (datetime('now'))
+        );
+        CREATE INDEX IF NOT EXISTS idx_business_faqs_biz ON business_faqs(business_id);
+
+        CREATE TABLE IF NOT EXISTS analytics_events (
+          id INTEGER PRIMARY KEY AUTOINCREMENT,
+          business_id INTEGER NOT NULL REFERENCES businesses(id) ON DELETE CASCADE,
+          event_name TEXT NOT NULL,
+          event_data_json TEXT,
+          session_id TEXT,
+          created_at TEXT NOT NULL DEFAULT (datetime('now'))
+        );
+        CREATE INDEX IF NOT EXISTS idx_analytics_biz ON analytics_events(business_id);
         """
     )
     conn.commit()
@@ -289,6 +317,66 @@ def migrate(conn: sqlite3.Connection) -> None:
 
     try:
         conn.execute("ALTER TABLE bookings ADD COLUMN tags_json TEXT")
+    except sqlite3.OperationalError:
+        pass
+
+    try:
+        conn.execute("ALTER TABLE businesses ADD COLUMN profile_sections_json TEXT")
+    except sqlite3.OperationalError:
+        pass
+
+    try:
+        conn.execute("ALTER TABLE businesses ADD COLUMN tagline TEXT")
+    except sqlite3.OperationalError:
+        pass
+
+    try:
+        conn.execute("ALTER TABLE businesses ADD COLUMN logo_url TEXT")
+    except sqlite3.OperationalError:
+        pass
+
+    # Product enhancements
+    for col, typ in [("category", "TEXT"), ("compare_at_price_paise", "INTEGER"), ("sku", "TEXT")]:
+        try:
+            conn.execute(f"ALTER TABLE products ADD COLUMN {col} {typ}")
+        except sqlite3.OperationalError:
+            pass
+
+    # Service enhancements
+    try:
+        conn.execute("ALTER TABLE services ADD COLUMN image_url TEXT")
+    except sqlite3.OperationalError:
+        pass
+
+    try:
+        conn.execute("ALTER TABLE businesses ADD COLUMN template_id TEXT DEFAULT 'starter'")
+    except sqlite3.OperationalError:
+        pass
+
+    try:
+        conn.execute("ALTER TABLE businesses ADD COLUMN theme TEXT DEFAULT 'default'")
+    except sqlite3.OperationalError:
+        pass
+
+    # Product & service detail page builder
+    for tbl in ["products", "services"]:
+        try:
+            conn.execute(f"ALTER TABLE {tbl} ADD COLUMN detail_json TEXT")
+        except sqlite3.OperationalError:
+            pass
+
+    # Analytics enhancements
+    for col in ["referrer", "user_agent", "device_type", "page_path", "city"]:
+        try:
+            conn.execute(f"ALTER TABLE analytics_events ADD COLUMN {col} TEXT")
+        except sqlite3.OperationalError:
+            pass
+    try:
+        conn.execute("CREATE INDEX IF NOT EXISTS idx_analytics_biz_event ON analytics_events(business_id, event_name)")
+    except sqlite3.OperationalError:
+        pass
+    try:
+        conn.execute("CREATE INDEX IF NOT EXISTS idx_analytics_biz_created ON analytics_events(business_id, created_at)")
     except sqlite3.OperationalError:
         pass
     
